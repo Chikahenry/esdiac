@@ -1,0 +1,137 @@
+ <div class="dashboard-container">
+      <div class="dashboard-header">
+        <h1>User Dashboard</h1>
+        <p>Manage your account information</p>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="profile-card">
+          <div class="profile-header">
+            <h2>Profile Information</h2>
+            <button
+              class="btn btn-outline"
+              (click)="toggleEdit()"
+              [disabled]="isChangingPassword">
+              {{ isEditing ? 'Cancel' : 'Edit Profile' }}
+            </button>
+          </div>
+
+          <form *ngIf="isEditing; else viewMode"
+                [formGroup]="profileForm"
+                (ngSubmit)="updateProfile()">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" formControlName="firstName" class="form-control">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" formControlName="lastName" class="form-control">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" [value]="currentUser?.email" class="form-control" disabled>
+              <small class="text-muted">Email cannot be changed</small>
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" formControlName="phoneNumber" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" formControlName="dateOfBirth" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label>Address</label>
+              <textarea formControlName="address" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="profileForm.invalid || isUpdating">
+                {{ isUpdating ? 'Updating...' : 'Save Changes' }}
+              </button>
+            </div>
+          </form>
+
+          <ng-template #viewMode>
+            <div class="profile-info">
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Name</label>
+                  <p>{{ currentUser?.firstName }} {{ currentUser?.lastName }}</p>
+                </div>
+                <div class="info-item">
+                  <label>Email</label>
+                  <p>{{ currentUser?.email }}</p>
+                </div>
+                <div class="info-item">
+                  <label>Phone</label>
+                  <p>{{ currentUser?.phoneNumber || 'Not provided' }}</p>
+                </div>
+                <div class="info-item">
+                  <label>Date of Birth</label>
+                  <p>{{ currentUser?.dateOfBirth ? (currentUser?.dateOfBirth | date) : 'Not provided' }}</p>
+                </div>
+                <div class="info-item ">
+                  <label>Address</label>
+                  <p>{{ currentUser?.address || 'Not provided' }}</p>
+                </div>
+                <div class="info-item">
+                  <label>Member Since</label>
+                  <p>{{ currentUser?.createdAt | date:'longDate' }}</p>
+                </div>
+                <div class="info-item">
+                  <label>Last Login</label>
+                  <p>{{ currentUser?.lastLogin ? (currentUser?.lastLogin | date:'medium') : 'First login' }}</p>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="security-card">
+          <h3>Security</h3>
+          <div class="change-password-section">
+            <h4>Change Password</h4>
+            <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" formControlName="currentPassword" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" formControlName="newPassword" class="form-control"
+                       [class.is-invalid]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
+                       minlength="6" required>
+                <div *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
+                     class="error-message">
+                  Password must be at least 6 characters
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" formControlName="confirmPassword" class="form-control" required>
+                <div *ngIf="passwordForm.hasError('mismatch') && passwordForm.get('confirmPassword')?.touched"
+                     class="error-message">
+                  Passwords do not match
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="passwordForm.invalid || isChangingPassword">
+                {{ isChangingPassword ? 'Changing...' : 'Change Password' }}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>

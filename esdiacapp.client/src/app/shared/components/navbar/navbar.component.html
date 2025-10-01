@@ -1,0 +1,11 @@
+<nav class="navbar">
+      <div class="navbar-brand">
+        <h2>User Management</h2>
+      </div>
+      <div class="navbar-menu">
+        <span class="welcome-text" *ngIf="currentUser$ | async as user">
+          Welcome, {{user.firstName}}!
+        </span>
+        <button class="btn btn-outline" (click)="logout()">Logout</button>
+      </div>
+    </nav>

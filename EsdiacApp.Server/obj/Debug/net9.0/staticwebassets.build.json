@@ -1,0 +1,24 @@
+{
+  "Version": 1,
+  "Hash": "j0ijeqxYgnYPEk2tw+mRoV7RuA33XY5PJr4wHXEgrlQ=",
+  "Source": "EsdiacApp.Server",
+  "BasePath": "_content/EsdiacApp.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [
+    {
+      "Identity": "C:\\Users\\Chika\\Desktop\\Chika\\EsdiacApp\\esdiacapp.client\\esdiacapp.client.esproj",
+      "Version": 2,
+      "Source": "esdiacapp.client",
+      "GetPublishAssetsTargets": "GetCurrentProjectPublishStaticWebAssetItems",
+      "AdditionalPublishProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalPublishPropertiesToRemove": "WebPublishProfileFile;TargetFramework",
+      "GetBuildAssetsTargets": "GetCurrentProjectBuildStaticWebAssetItems",
+      "AdditionalBuildProperties": "Configuration=Debug;Platform=AnyCPU",
+      "AdditionalBuildPropertiesToRemove": "WebPublishProfileFile;TargetFramework"
+    }
+  ],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

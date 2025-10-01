@@ -1,0 +1,93 @@
+<div class="auth-container">
+      <div class="auth-card">
+        <h2>Create Account</h2>
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input
+                type="text"
+                id="firstName"
+                formControlName="firstName"
+                class="form-control"
+                placeholder="First name">
+              <div *ngIf="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched"
+                   class="error-message">
+                First name is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                formControlName="lastName"
+                class="form-control"
+                placeholder="Last name">
+              <div *ngIf="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched"
+                   class="error-message">
+                Last name is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control"
+              placeholder="Enter your email">
+            <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched"
+                 class="error-message">
+              Valid email is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              class="form-control"
+              placeholder="Create a password">
+            <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched"
+                 class="error-message">
+              Password must be at least 6 characters
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              class="form-control"
+              placeholder="Confirm your password">
+            <div *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.hasError('mismatch')"
+                 class="error-message">
+              Passwords do not match
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-block"
+            [disabled]="signupForm.invalid || isLoading">
+            {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+          </button>
+
+          <div *ngIf="error" class="error-message text-center">
+            {{ error }}
+          </div>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a routerLink="/login">Sign in</a></p>
+        </div>
+      </div>
+    </div>

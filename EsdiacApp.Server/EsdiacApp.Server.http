@@ -1,0 +1,6 @@
+@EsdiacApp.Server_HostAddress = http://localhost:5105
+
+GET {{EsdiacApp.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
